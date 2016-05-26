@@ -11,10 +11,10 @@ app.use(multipart({
 Route handler/controller
 
 
-```
+
 /**
  * Create file upload
- */
+
 exports.create = function (req, res, next) {
 	var data = _.pick(req.body, 'type')
 		, uploadPath = path.normalize(cfg.data + '/uploads')
