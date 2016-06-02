@@ -1,7 +1,7 @@
 This example uses [Express 4.0](http://expressjs.com/) and [connect-multiparty](https://github.com/andrewrk/connect-multiparty) (which implements [Multiparty](https://github.com/andrewrk/node-multiparty)) middleware that allows access to `req.files.file`
 
 ### Angular 
-```
+```js
 Upload.upload({
   url: 'api/user/uploads',
   method: 'POST',
@@ -14,7 +14,7 @@ Upload.upload({
 ### Node
 > app.js
 
-```
+```js
 // Requires multiparty 
 multiparty = require('connect-multiparty'),
 multipartyMiddleware = multiparty(),
@@ -28,7 +28,7 @@ router.post('/api/user/uploads', multipartyMiddleware, UserController.uploadFile
 
 > UserController.js
 
-```
+```js
 UserController = function() {};
 
 UserController.prototype.uploadFile = function(req, res) {
