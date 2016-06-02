@@ -1,6 +1,6 @@
 express middleware
 
-```
+```js
 var multipart = require('connect-multiparty');
 
 app.use(multipart({
@@ -11,7 +11,7 @@ app.use(multipart({
 Route handler/controller
 
 
-```
+```js
 /**
  * Create file upload
 **/
