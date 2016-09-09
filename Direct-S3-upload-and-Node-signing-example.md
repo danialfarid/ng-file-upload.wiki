@@ -47,6 +47,50 @@ $scope.onFileSelect = function(files) {
 
 ```
 
+### NOTE for Angular 1.4:
+
+If removing headers does not work from the example above (Angular 1.4), a more reliable method may be to add an interceptor in your config block.  Here is a simple example that strips out the authorization header if your url contains "amazonaws".
+
+```javascript
+
+   angular
+    .module('myApp', [
+      'ngFileUpload'
+    ])
+    .config(config);
+
+    config.$inject = ['$httpProvider'];
+
+  function config($httpProvider) {
+
+    $httpProvider.interceptors.push('authInterceptor');
+
+  }
+
+
+ angular
+    .module('myApp')
+    .factory('authInterceptor', authInterceptor);
+
+  authInterceptor.$inject = ['$rootScope', '$q', '$location'];
+
+  function authInterceptor($rootScope, $q, $location) {
+
+    return {
+
+      // intercept every request
+      request: function(config) {
+        var foreignUrl = config.url.indexOf('amazonaws') > -1;
+        if(foreignUrl) {
+          config.headers['Authorization'] = undefined;
+        }
+        return config;
+      }
+    };
+  }
+
+```
+
 ### Node
 
 ```javascript
