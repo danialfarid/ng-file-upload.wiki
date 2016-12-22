@@ -5,7 +5,7 @@ This example uses [Express 4.0](http://expressjs.com/) and [connect-multiparty](
 Upload.upload({
   url: 'api/user/uploads',
   method: 'POST',
-  data: data // Any data needed to be submitted along with the files
+  data: data, // Any data needed to be submitted along with the files
   file: files
 });
 
