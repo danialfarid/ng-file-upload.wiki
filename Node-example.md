@@ -3,10 +3,10 @@ This example uses [Express 4.0](http://expressjs.com/) and [connect-multiparty](
 ### Angular 
 ```js
 Upload.upload({
-  url: 'api/user/uploads',
+  url: 'api/upload',
   method: 'POST',
   data: data, // Any data needed to be submitted along with the files
-  file: files
+  file: files // 1..n files
 });
 
 ```
@@ -20,24 +20,38 @@ multiparty = require('connect-multiparty'),
 multipartyMiddleware = multiparty(),
 
 // Requires controller
-UserController = require('./controllers/UserController');
+FileUploadController = require('./controllers/FileUploadController');
 
 // Example endpoint 
-router.post('/api/user/uploads', multipartyMiddleware, UserController.uploadFile);
+router.post('/api/upload', multipartyMiddleware, FileUploadController.uploadFile);
 ```
 
-> UserController.js
+> FileUploadController.js
 
 ```js
-UserController = function() {};
+FileUploadController = function() {};
 
-UserController.prototype.uploadFile = function(req, res) {
-    // We are able to access req.files.file thanks to 
-    // the multiparty middleware
-    var file = req.files.file;
-    console.log(file.name);
-    console.log(file.type);
+FileUploadController.prototype.uploadFile = function(req, res) {
+  /**
+   * The following takes the blob uploaded to an arbitrary location with
+   * a random file name and copies it to the specified file.path with the file.name.
+   * Note that the file.name should come from your upload request on the client side
+   * because when the file is selected it is paired with its name. The file.name is
+   * not random nor is the file.path.
+   */
+  fs.readFile(req.files.file.path, function (err, data) {
+    // set the correct path for the file not the temporary one from the API:
+    file.path = "/media/images/" + file.name;
+
+    // copy the data from the req.files.file.path and paste it to file.path
+    fs.writeFile(file.path, data, function (err) {
+      if (err) {
+        return console.warn(err);
+      }
+      console.log("The file: " + file.name + " was saved to " + file.path);
+    });
+  });
 }
 
-module.exports = new UserController();
+module.exports = new FileUploadController();
 ```
