@@ -6,8 +6,8 @@ Upload.upload({
     method: 'POST',
     file: file,
     headers: {
-        "Content-Disposition": "attachment; filename:file-name.png",
-        "content-type": "image/png",
-        "data-binary": "@/home/user/file-name.png"
+        "Content-Disposition": "attachment; filename=file-name.png",
+        "Content-Type": "image/png",
+        "Data-Binary": "file-name.png"
 })
 ```
