@@ -44,7 +44,8 @@
             <artifactId>commons-fileupload</artifactId>
             <version>1.3.1</version>
         </dependency>
-## Issue
-The problem was that ng-file-upload by default submits array of files using names file[0], file[1] etc. It is configurable with the arrayKey value when using Upload Service. Setting it to empty string forces the files to be sent under the same file key, which is correctly resolved with Spring and the @RequestParam("file") List<MultipartFile> contains all files that has been submitted.
+
+## Issue with multiple file upload
+ng-file-upload by default submits array of files using names. Like file[0], file[1]., By setting the arrayKey value to empty string forces the files to be sent under the same file key.
 
 Upload.upload({url: url, data: {file: arrayOfFiles}, arrayKey: ''})
